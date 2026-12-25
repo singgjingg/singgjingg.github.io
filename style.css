@@ -48,25 +48,50 @@ h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.4 }
 h2::after { content: ""; display: block; width: 3rem; height: 3px; margin-top: .5rem; background: var(--red); clip-path: inset(0 100% 0 0); transition: clip-path .6s .1s }
 h2.seen::after, #p-body h2::after { clip-path: inset(0) }
 #p-body h2::after { display: none }
+/* on main because .work is not full width; the other sections cover it with their own background */
+main { background: linear-gradient(#0c2f4a0d 1px, #0000 1px) 0 -1px / 100% 2rem, linear-gradient(90deg, #0c2f4a0d 1px, #0000 1px) 50% 0 / 2rem 100% }
 .work { padding-block: clamp(3.5rem, 8vw, 5.5rem) }
 .filters { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: .75rem 0 2rem; border-bottom: 1px solid var(--rule) }
 .filters button { min-height: 2.75rem; margin-bottom: -1px; padding: 0; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--soft) }
 .filters button:hover { color: var(--ink) }
 .filters button[aria-pressed=true] { color: var(--ink); font-weight: 500; border-color: var(--red) }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem 1.75rem }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem }
 .grid li:not(.seen) { opacity: 0 }
 .grid li.seen { animation: pop .5s ease-out calc(var(--n, 0) * 60ms) backwards }
 @keyframes pop { from { opacity: 0; transform: translateY(.6rem) } }
-.grid a { display: block; text-decoration: none }
-.grid a:hover img { border-color: var(--ink) }
-.grid img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; background: var(--wash); border: 1px solid var(--rule); border-radius: 4px; transition: border-color .18s }
+.made { margin: -.75rem 0 1.5rem; font-weight: 500 }
+.icon { display: inline-block; width: 1.15rem; height: 1.15rem; margin-right: .4rem; vertical-align: -.2rem }
+.icon svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+.filters [aria-pressed=true] .icon, .plate .icon { color: var(--red) }
+/* each project is a drawing sheet with an information strip at the bottom */
+.grid a { position: relative; display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid #0c2f4a59; text-decoration: none; transition: border-color .18s }
+.grid a:hover { border-color: var(--navy) }
+.grid h3, .grid p { padding-inline: 1rem }
+.plate { display: grid; grid-template-columns: auto minmax(0, 1fr); margin-top: auto; border-top: 1px solid #0c2f4a59; color: var(--navy); font-size: .875rem }
+.plate > span { padding: .5rem 1rem }
+.plate > span + span { overflow: hidden; border-left: 1px solid #0c2f4a59; text-overflow: ellipsis; white-space: nowrap }
+/* the first project gets the biggest sheet */
+.lead { grid-area: span 2 / span 2 }
+.lead h3 { font-size: 1.6rem }
+.lead p { max-width: 42em; font-size: 1.0625rem }
+.lead p + p { margin-top: .6rem }
+.lead .plate { grid-template-columns: minmax(0, 1fr); font-size: .9375rem }
+.lead .plate > span { display: grid; grid-template-columns: 7.75rem minmax(0, 1fr); padding: 0; border-left: 0; white-space: normal }
+.lead .plate > span + span { border-top: 1px solid #0c2f4a59 }
+.row > * { padding: .55rem 1rem }
+.row > * + * { border-left: 1px solid #0c2f4a59 }
+.row strong { font-weight: 600 }
+/* corner marks, like the ones around a drawing, grow when a card is pointed at */
+.grid a::after { content: ""; position: absolute; inset: -.65rem; pointer-events: none; --l: linear-gradient(var(--red) 0 0); background: var(--l) 0 0, var(--l) 0 0, var(--l) 100% 0, var(--l) 100% 0, var(--l) 0 100%, var(--l) 0 100%, var(--l) 100% 100%, var(--l) 100% 100%; background-size: 0 2px, 2px 0; background-repeat: no-repeat; transition: background-size .3s ease-out }
+.grid a:hover::after, .grid a:focus-visible::after { background-size: 1.6rem 2px, 2px 1.6rem }
+.grid img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; background: var(--wash); border-bottom: 1px solid #0c2f4a59 }
 /* marks the projects with a video to watch */
-.film a { position: relative }
 .film a::before { content: "\25B6\FE0E  Watch"; position: absolute; top: .5rem; left: .5rem; padding: .1rem .6rem; background: var(--ink); color: #fff; font-size: .875rem; border-radius: 4px }
 .note { padding: .6rem clamp(1.1rem, 4vw, 2rem) 0; color: var(--soft); font-size: .9rem }
 .grid h3 { margin-top: .8rem }
 .grid p { color: var(--soft); font-size: .9375rem; line-height: 1.5 }
-.grid p { margin-top: .2rem }
+.grid p { margin-block: .2rem 1.1rem }
+.lead p:not(:nth-of-type(2)) { margin-bottom: 0 }
 .grid a:hover h3 { color: var(--red) }
 .km { margin-left: .5em; font-weight: 400; color: var(--soft) }
 
@@ -76,11 +101,29 @@ h2.seen::after, #p-body h2::after { clip-path: inset(0) }
 .scene .wrap { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 1rem; align-items: center }
 .motto { padding-block: 4rem 9rem }
 .quote { max-width: 11em; font-size: clamp(2.1rem, 4.4vw, 3.4rem); font-weight: 600; line-height: 1.12; letter-spacing: -.015em; text-wrap: balance }
-.hint { margin-top: 1rem }
-.sun { position: absolute; top: 2.5rem; right: 6%; width: 6rem; aspect-ratio: 1; border: 5px solid #141414; border-radius: 50%; background: #ffcb2e }
-.cloud { position: absolute; width: 9rem; overflow: visible; animation: cloud 60s linear infinite alternate }
+.hint { max-width: 24rem; margin-top: 1rem; text-wrap: balance }
+/* the sun is a switch: pressing it brings the night */
+.sun { position: absolute; z-index: 4; top: 2.5rem; right: 6%; width: 6rem; aspect-ratio: 1; padding: 0; border: 5px solid #141414; border-radius: 50%; background: #ffcb2e; box-shadow: 0 0 0 0 #ffcb2e66; transition: background .8s, box-shadow .8s, transform .8s cubic-bezier(.22, 1, .36, 1) }
+.sun:hover { box-shadow: 0 0 0 .7rem #ffcb2e66 }
+.night .sun { background: #f4f1de; box-shadow: inset -1.1rem -.3rem 0 #cfcbb2, 0 0 0 .7rem #f4f1de22; transform: rotate(-25deg) }
+.dark { position: absolute; inset: 0; opacity: 0; transition: opacity 1s; background: radial-gradient(circle at 6% 14%, #fff 1.5px, #0000 2.1px), radial-gradient(circle at 17% 6%, #fff 1px, #0000 1.6px), radial-gradient(circle at 26% 6%, #fff 1px, #0000 1.6px), radial-gradient(circle at 34% 6%, #fff 1px, #0000 1.6px), radial-gradient(circle at 42% 6%, #fff 1px, #0000 1.6px), radial-gradient(circle at 46% 40%, #fff 1px, #0000 1.6px), radial-gradient(circle at 53% 8%, #fff 1.5px, #0000 2.1px), radial-gradient(circle at 59% 29%, #fff 1px, #0000 1.6px), radial-gradient(circle at 67% 15%, #fff 1px, #0000 1.6px), radial-gradient(circle at 74% 36%, #fff 1.5px, #0000 2.1px), radial-gradient(circle at 82% 45%, #fff 1px, #0000 1.6px), radial-gradient(circle at 88% 10%, #fff 1px, #0000 1.6px), radial-gradient(circle at 95% 30%, #fff 1.5px, #0000 2.1px), radial-gradient(circle at 13% 6%, #fff 1px, #0000 1.6px), radial-gradient(circle at 49% 60%, #fff 1px, #0000 1.6px), linear-gradient(#0c2f4a, #2d5f82) }
+.night .dark { opacity: 1 }
+.motto { transition: color .8s }
+.night .motto { color: #fff }
+.sea { transition: filter 1s }
+.night .sea { filter: brightness(.6) }
+.birds { position: absolute; top: 24%; left: 0; width: 5.5rem; animation: fly 38s linear infinite; transition: opacity .8s }
+.birds path { fill: none; stroke: #141414; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
+.night .birds { opacity: 0 }
+@keyframes fly { from { transform: translate(-7rem, 0) } 50% { transform: translate(50vw, -1.5rem) } to { transform: translate(102vw, .5rem) } }
+.fish { position: absolute; z-index: 3; left: 34%; bottom: 1.6rem; width: 3.4rem; overflow: visible; animation: jump 9s linear 3s infinite both }
+.fish path { fill: #f0a03c; stroke: #141414; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round }
+.fish .nail { stroke-width: 7 }
+@keyframes jump { 0% { transform: translate(5rem, 2rem) rotate(50deg) } 4% { transform: translate(3.6rem, -3.6rem) rotate(35deg) } 8% { transform: translate(1.2rem, -5.6rem) rotate(0deg) } 12% { transform: translate(-1.2rem, -3.6rem) rotate(-35deg) } 16%, 100% { transform: translate(-2.6rem, 2rem) rotate(-50deg) } }
+.cloud { position: absolute; z-index: 4; pointer-events: none; transition: opacity .8s; width: 9rem; overflow: visible; animation: cloud 60s linear infinite alternate }
 .cloud path { fill: #fff; stroke: #141414; stroke-width: 5; stroke-linejoin: round }
-.cloud.one { top: 2.2rem; left: 38% }
+.night .cloud { opacity: .35 }
+.cloud.one { top: 1rem; left: 38%; width: 7.5rem }
 .cloud.two { top: 7.5rem; left: 80%; width: 7rem; animation-duration: 80s; animation-direction: alternate-reverse }
 @keyframes cloud { from { transform: translateX(-9vw) } to { transform: translateX(9vw) } }
 .sea { will-change: transform; position: absolute; left: 0; bottom: 0; width: calc(100% + 160px); height: 6.5rem; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='130'%3E%3Cpath d='M-80 14Q-40 -6 0 14T80 14T160 14T240 14V140H-80Z' fill='%236fbfe8' stroke='%23141414' stroke-width='5'/%3E%3C/svg%3E") repeat-x; animation: drift 16s linear infinite }
@@ -104,7 +147,7 @@ h2.seen::after, #p-body h2::after { clip-path: inset(0) }
   @keyframes sail { from { transform: translateX(-9%) } to { transform: translateX(5%) } }
 }
 
-.about { background: var(--wash); padding-block: clamp(3.5rem, 8vw, 5.5rem) }
+.about { background: linear-gradient(#0c2f4a0d 1px, #0000 1px) 0 -1px / 100% 2rem, linear-gradient(90deg, #0c2f4a0d 1px, #0000 1px) 50% 0 / 2rem 100%, var(--wash); padding-block: clamp(3.5rem, 8vw, 5.5rem) }
 .about .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3rem 4.5rem; align-items: start }
 .about .big { max-width: 34em; margin-top: 1rem; font-size: 1.125rem }
 
@@ -119,6 +162,11 @@ h2.seen::after, #p-body h2::after { clip-path: inset(0) }
 .skills { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem }
 .skills ul { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem }
 .skills li { padding: .2rem .7rem; background: #fff; border: 1px solid #b5b5b5; border-radius: 4px; font-size: .9375rem }
+.tip { grid-column: 1 / -1; margin-bottom: -1.5rem; color: var(--soft) }
+.skills li:has(button) { padding: 0; border-color: #0c2f4a }
+.skills button { padding: .2rem .7rem; background: none; border: 0; border-radius: 3px; transition: background .18s, color .18s }
+.skills button::before { content: ""; display: inline-block; width: .45rem; height: .45rem; margin-right: .45rem; border-radius: 50%; background: var(--red); vertical-align: .1em }
+.skills button:hover { background: var(--navy); color: #fff }
 .certs { grid-column: 1 / -1 }
 .certs ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .6rem 2.5rem }
 .certs li { padding: .5rem 0 .5rem .9rem; background: none; border: 0; border-left: 2px solid var(--red); border-radius: 0 }
@@ -166,9 +214,16 @@ dialog::backdrop { background: rgb(0 0 0 / .55) }
 .text p { max-width: 42em; margin-top: .8rem }
 .text .sum { font-size: 1.0625rem; font-weight: 500 }
 .text .go { margin-top: 1.25rem }
+.steps { position: sticky; bottom: 0; background: #fff; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule) }
+.steps button { padding: .8rem clamp(1.1rem, 4vw, 2rem); background: none; border: 0; text-align: left; font-weight: 500; line-height: 1.35 }
+.steps button + button { text-align: right; border-left: 1px solid var(--rule) }
+.steps span { display: block; color: var(--soft); font-size: .875rem; font-weight: 400 }
+.steps button:hover { background: var(--wash); color: var(--red) }
+.steps :focus-visible { outline-offset: -3px }
 
 @media (max-width: 1000px) { .cloud.one { top: .6rem; width: 5.5rem } }
 @media (max-width: 800px) {
+  .lead { grid-row: auto }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.1rem }
   .hero .wrap, .about .wrap, footer .wrap { grid-template-columns: minmax(0, 1fr) }
   .skills { grid-template-columns: minmax(0, 1fr) }
@@ -176,6 +231,8 @@ dialog::backdrop { background: rgb(0 0 0 / .55) }
 @media (max-width: 640px) {
   .scene .wrap { grid-template-columns: minmax(0, 1fr); gap: 0 }
   .motto { padding-block: 9.5rem 0 }
+  .fish { display: none }
+  .birds { top: 1.2rem }
   .boat { max-width: 26rem; margin: 1.5rem auto 1.4rem }
   .cloud.one { top: 2.2rem; left: 12%; width: 9rem }
   .cloud.two { left: 48%; top: 5rem }
@@ -183,6 +240,10 @@ dialog::backdrop { background: rgb(0 0 0 / .55) }
 @media (max-width: 520px) {
   .plan text { font-size: 26px }
   .grid { grid-template-columns: minmax(0, 1fr) }
+  .lead { grid-column: auto }
+  .lead h3 { font-size: 1.3rem }
+  .lead p + p { display: none }
+  .lead p:first-of-type { margin-bottom: 1.1rem }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }

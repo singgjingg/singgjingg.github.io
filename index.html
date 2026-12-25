@@ -71,20 +71,23 @@
   <section class="work wrap" id="work">
     <h2>Projects</h2>
     <div class="filters" id="filters" role="group" aria-label="Show projects by type"></div>
-    <p class="sr" id="count" role="status"></p>
+    <p class="sr" id="count" role="status" tabindex="-1"></p>
     <ul class="grid" id="grid"></ul>
     <noscript><p>The project list needs JavaScript. My code is also on <a href="https://github.com/singgjingg">GitHub</a>.</p></noscript>
   </section>
 
   <section class="scene" id="scene" aria-label="My motto">
-    <div class="sun" aria-hidden="true"></div>
+    <div class="dark" aria-hidden="true"></div>
+    <button type="button" class="sun" id="sky" aria-label="Night time" aria-pressed="false"></button>
+    <svg class="birds" viewBox="0 0 120 50" aria-hidden="true"><path d="M4 30q10-12 18 0q8-12 18 0M52 14q8-10 15 0q7-10 15 0M84 38q7-9 13 0q6-9 13 0"/></svg>
     <svg class="cloud one" viewBox="0 0 160 70" aria-hidden="true"><path d="M30 62a20 20 0 0 1 2-40 32 32 0 0 1 58-8 26 26 0 0 1 38 14 17 17 0 0 1 2 34Z"/></svg>
     <svg class="cloud two" viewBox="0 0 160 70" aria-hidden="true"><path d="M30 62a20 20 0 0 1 2-40 32 32 0 0 1 58-8 26 26 0 0 1 38 14 17 17 0 0 1 2 34Z"/></svg>
     <div class="sea back" aria-hidden="true"></div>
+    <svg class="fish" viewBox="0 0 70 40" aria-hidden="true"><path d="M48 20L66 7q-4 13 0 26Z"/><path d="M4 20Q24-2 50 20 24 42 4 20Z"/><path d="M15 17v.1" class="nail"/></svg>
     <div class="wrap">
       <div class="motto">
         <p class="quote">I am not a batman but I can help you build a boat</p>
-        <p class="hint">Press the boat to build it again.</p>
+        <p class="hint">Press the boat to rebuild it. Press the sun or moon to change the time of day.</p>
       </div>
       <button type="button" class="boat" id="boat" aria-label="Build the boat again" title="Build it again">
       <span class="afloat">
@@ -124,6 +127,7 @@
           <p class="when">American University of Phnom Penh, January 2024 to May 2026</p>
           <p>Led club operations, practice scheduling and community engagement for 100+ active members, and managed the university team for the National University Games and external tournaments.</p></li>
       </ul>
+    <p class="tip">Press a skill with a red dot to see the projects I made with it.</p>
     <div class="skills">
       <div><h3>Programming languages</h3>
         <ul><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>C#</li><li>HTML</li><li>CSS</li></ul></div>
@@ -160,6 +164,7 @@
 <dialog id="project" aria-labelledby="p-title">
   <button type="button" class="close" id="close">Close</button>
   <div id="p-body"></div>
+  <div class="steps"><button type="button" id="prev"></button><button type="button" id="next"></button></div>
 </dialog>
 </body>
 </html>

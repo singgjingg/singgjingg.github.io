@@ -4,6 +4,16 @@ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.crea
 const TYPES = [['all', 'All'], ['web', 'Web and cloud'], ['game', 'Games'], ['lab', 'Robots and AI'], ['3d', '3D maps'], ['animation', 'Cartoons']];
 // Shown first under All. The rest follow, grouped by type.
 const FEATURED = ['library-management', 'mnist-digits', 'sing-portfolio'];
+// Line icons, one for each type.
+const ICONS = {
+  all: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  web: 'M3 5h18v14H3zM3 9.500h18M6 7.200v.1M8.500 7.200v.1',
+  game: 'M7 8h10a5 5 0 0 1 4 8q-2 2-4-1H7q-2 3-4 1a5 5 0 0 1 4-8zM8 10v3M6.500 11.500h3M15 11.500v.1M17.500 11.500v.1',
+  lab: 'M5 9h14v10H5zM12 9V5M9.500 13v1M14.500 13v1M2.500 12.500v3M21.500 12.500v3M12 4.500v.1',
+  '3d': 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9',
+  animation: 'M3 5h18v14H3zM7 5v14M17 5v14M3 9.700h4M3 14.300h4M17 9.700h4M17 14.300h4',
+};
+const icon = type => { const s = el('span', { className: 'icon' }); s.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[type]}"/></svg>`; return s };
 const small = src => src.replace(/\.webp$/, '-s.webp');
 
 const title = (tag, p) => { const h = el(tag, {}, p.title); if (p.km) h.append(el('span', { className: 'km', lang: 'km', textContent: p.km })); return h };
@@ -13,23 +23,43 @@ const typeOrder = p => TYPES.findIndex(t => t[0] === p.type);
 const seen = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => { e.target.style.setProperty('--n', i); e.target.classList.add('seen'); seen.unobserve(e.target) }), { threshold: .15 });
 for (const n of document.querySelectorAll('main h2, .scene, .path, .path li, .sign')) seen.observe(n);
 
-function show(type) {
+let shown = [];
+const uses = (p, skill) => p.tech.some(t => (t + ' ').toLowerCase().startsWith(skill.toLowerCase() + ' '));
+
+function show(type, skill) {
   const rank = p => FEATURED.includes(p.id) ? FEATURED.indexOf(p.id) - FEATURED.length : typeOrder(p);
-  const found = PROJECTS.filter(p => type === 'all' || p.type === type);
+  const found = PROJECTS.filter(p => skill ? uses(p, skill) : type === 'all' || p.type === type);
+  shown = found;
   if (type === 'all') found.sort((a, b) => rank(a) - rank(b));
-  $('#grid').replaceChildren(...found.map(p => el('li', { className: p.video ? 'film' : '' }, el('a', { href: '#' + p.id },
-    el('img', { loading: 'lazy', alt: '', width: 800, height: 450, src: small(p.images[0]) }),
-    title('h3', p), el('p', { textContent: p.summary })))));
+  $('#grid').replaceChildren(...found.map((p, i) => {
+    const lead = !i && type === 'all', kind = [icon(p.type), TYPES[typeOrder(p)][1]];
+    const row = (name, ...value) => el('span', { className: 'row' }, el('strong', { textContent: name }), el('span', {}, ...value));
+    return el('li', { className: (p.video ? 'film' : '') + (lead ? ' lead' : '') }, el('a', { href: '#' + p.id },
+      el('img', { loading: 'lazy', alt: '', width: 800, height: 450, src: lead ? p.images[0] : small(p.images[0]) }),
+      title('h3', p), el('p', { textContent: p.summary }), ...(lead ? [el('p', { textContent: p.details })] : []),
+      // The strip at the bottom is the information box of a drawing.
+      el('span', { className: 'plate' }, ...(lead
+        ? [row('Type', ...kind), row('Made with', p.tech.join(', ')), row('Status', p.status)]
+        : [el('span', {}, ...kind), el('span', { textContent: p.tech.slice(0, 2).join(', ') })]))));
+  }));
   for (const li of $('#grid').children) seen.observe(li);
-  $('#count').textContent = `${found.length} projects shown`;
+  $('#count').textContent = found.length + (found.length === 1 ? ' project ' : ' projects ') + (skill ? `made with ${skill}` : 'shown');
+  $('#count').className = skill ? 'made' : 'sr';
   for (const b of $('#filters').children) b.setAttribute('aria-pressed', b.dataset.type === type);
 }
 $('#filters').append(...TYPES.map(([type, label]) => {
   const n = PROJECTS.filter(p => type === 'all' || p.type === type).length;
-  const b = el('button', { type: 'button', textContent: `${label} ${n}`, onclick: () => show(type) });
+  const b = el('button', { type: 'button', onclick: () => show(type) }, icon(type), `${label} ${n}`);
   b.dataset.type = type; return b;
 }));
 show('all');
+
+// A skill that some project uses becomes a button that shows those projects.
+for (const li of document.querySelectorAll('.skills > div:not(.certs) li')) {
+  const skill = li.textContent;
+  if (!PROJECTS.some(p => uses(p, skill))) continue;
+  li.replaceChildren(el('button', { type: 'button', textContent: skill, onclick: () => { show('', skill); $('#work').scrollIntoView(); $('#count').focus({ preventScroll: true }) } }));
+}
 
 // A project opens from its #address, so every project can be linked to and the Back button closes it.
 const box = $('#project');
@@ -60,6 +90,14 @@ function openFromHash() {
   if (p.url) text.append(el('a', { className: 'go', href: p.url, target: '_blank', rel: 'noopener', textContent: p.urlText }));
   stopVideo();
   $('#p-body').replaceChildren(...(media.length ? [stage] : []), ...(p.video ? [el('p', { className: 'note', textContent: 'This video has no sound.' })] : []), ...(media.length > 1 ? [thumbs] : []), text);
+  const list = shown.includes(p) ? shown : PROJECTS, at = list.indexOf(p);
+  $('.steps').hidden = list.length < 2;
+  for (const [id, word, step] of [['#prev', 'Previous', -1], ['#next', 'Next', 1]]) {
+    const to = list.at((at + step) % list.length);
+    $(id).replaceChildren(el('span', { textContent: word }), ' ' + to.title);
+    // Replacing the address keeps the Back button closing the project in one press.
+    $(id).onclick = () => { history.replaceState(null, '', '#' + to.id); openFromHash() };
+  }
   if (!box.open) box.showModal();
   box.scrollTop = 0;
 }
@@ -82,6 +120,8 @@ for (const c of document.querySelectorAll('[data-char]')) {
 
 // The boat builds itself when it comes into view, and again when it is pressed.
 $('#boat').onclick = () => { for (const a of $('#boat').getAnimations({ subtree: true })) if (a.animationName === 'build') { a.cancel(); a.play() } };
+
+$('#sky').onclick = () => $('#sky').setAttribute('aria-pressed', $('#scene').classList.toggle('night'));
 
 $('#copy').onclick = async () => {
   const say = t => { $('#copy').textContent = t; setTimeout(() => { $('#copy').textContent = 'Copy address' }, 2000) };
