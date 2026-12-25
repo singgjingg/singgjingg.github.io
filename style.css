@@ -1,4 +1,4 @@
-:root { --ink: #000; --soft: #595959; --rule: #d9d9d9; --wash: #f5f5f5; --red: #c4203a; --sky: #d9eff8; --water: #1d8fd1;
+:root { --ink: #000; --soft: #595959; --rule: #d9d9d9; --wash: #f5f5f5; --red: #c4203a; --navy: #0c2f4a;
   --krama: repeating-linear-gradient(90deg, #c4203a99 0 .375rem, transparent 0 .75rem), repeating-linear-gradient(0deg, #c4203a99 0 .375rem, transparent 0 .75rem), #fff; color-scheme: light }
 *, *::before, *::after { box-sizing: border-box }
 html { scroll-behavior: smooth; scroll-padding-top: 4rem; -webkit-text-size-adjust: 100% }
@@ -19,37 +19,33 @@ h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.4 }
 .go { display: inline-block; padding: .6rem 1.1rem; background: var(--ink); color: #fff; font-weight: 500; text-decoration: none; border-radius: 4px }
 .go:hover { background: var(--red) }
 
-.top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--rule) }
+.top { position: sticky; top: 0; z-index: 10; background: var(--navy); color: #fff; border-bottom: 1px solid #ffffff2e }
 .top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem }
 .top a { display: inline-block; padding: .65rem 0; text-decoration: none }
 .top .name { font-weight: 600 }
 .top nav { display: flex; gap: clamp(.8rem, 3vw, 2rem) }
-.top a:hover { color: var(--red) }
+.top a:hover { text-decoration: underline #f0526a; text-underline-offset: .3em; text-decoration-thickness: 2px }
 
-.hero { position: relative }
-#pad { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; touch-action: pan-y; cursor: crosshair }
-.logo { padding-top: clamp(2.5rem, 7vh, 4.5rem); line-height: 0 }
+/* the top is a blueprint of the boat that is built further down the page */
+.hero, footer { color: #fff; background: linear-gradient(#ffffff0d 1px, #0000 1px) 0 -1px / 100% 2rem, linear-gradient(90deg, #ffffff0d 1px, #0000 1px) 50% 0 / 2rem 100%, var(--navy) }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2rem 3rem; align-items: center; padding-block: clamp(2.5rem, 7vw, 5rem) }
+.hero .go { background: var(--red) }
+.hero .go:hover { background: #fff; color: var(--navy) }
+.hero :focus-visible, .top :focus-visible { outline-color: #fff }
+.plan { display: block; width: 100%; overflow: visible }
+.plan path, #boat-lines path { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1 2; animation: write var(--w) var(--d) ease-in-out both }
+#boat-lines .flag { fill: var(--red) }
+.plan .thin { stroke: #9fd0ea; stroke-width: 1.5 }
+.plan text { fill: #fff; font-size: 20px; font-weight: 500 }
+.logo { line-height: 0 }
 .logo svg { width: clamp(9.5rem, 20vw, 13.5rem); height: auto; margin-left: -.4rem; overflow: visible }
-.logo path { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; animation: write var(--d) var(--w) ease-in-out both }
+.logo path { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; animation: write var(--d) var(--w) ease-in-out both }
 @keyframes write { from { stroke-dashoffset: 1.03 } to { stroke-dashoffset: 0 } }
 .intro { margin-top: 1.75rem; max-width: 27em; font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 500; line-height: 1.4; text-wrap: pretty }
-.actions { position: relative; z-index: 2; width: fit-content; margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.4rem }
+.actions { width: fit-content; margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.4rem }
 .actions a:last-child { padding: .6rem 0 }
-/* the krama, a red checked Khmer scarf, is the floor the characters stand on */
-.floor { position: relative; display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-top: 2rem; padding-bottom: .75rem }
-.floor::after { content: ""; position: absolute; inset: auto 0 0; height: .75rem; background: var(--krama) }
-.tray { position: relative; z-index: 2; display: flex; align-items: center; padding-bottom: .4rem; color: var(--soft); font-size: .9rem }
-.tray span { margin-right: .4rem; white-space: nowrap }
-.tray button { width: 2rem; height: 2.75rem; padding: 0; background: none; border: 0; display: grid; place-items: center }
-.tray button[data-pen]::before { content: ""; width: .9rem; height: .9rem; border-radius: 50%; background: var(--pen) }
-.tray button[aria-pressed=true]::before { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink) }
-.tray .wipe { width: auto; padding: 0 .6rem; text-decoration: underline; text-underline-offset: .2em }
-.tray .wipe:disabled { visibility: hidden }
-.cast { position: relative; z-index: 2; display: flex; align-items: end; gap: 1.1rem }
-.cast canvas { display: block; width: 5.4rem; height: 5.6rem }
-
-/* a pen stroke under each heading, drawn when it comes into view */
-h2::after { content: ""; display: block; width: 6.5rem; height: .7rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 11'%3E%3Cpath d='M3 6Q16 1 28 6T54 6T78 5T101 5' fill='none' stroke='%23c4203a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path .8s .15s }
+/* a short line under each heading, drawn when it comes into view */
+h2::after { content: ""; display: block; width: 3rem; height: 3px; margin-top: .5rem; background: var(--red); clip-path: inset(0 100% 0 0); transition: clip-path .6s .1s }
 h2.seen::after, #p-body h2::after { clip-path: inset(0) }
 #p-body h2::after { display: none }
 .work { padding-block: clamp(3.5rem, 8vw, 5.5rem) }
@@ -59,12 +55,11 @@ h2.seen::after, #p-body h2::after { clip-path: inset(0) }
 .filters button[aria-pressed=true] { color: var(--ink); font-weight: 500; border-color: var(--red) }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem 1.75rem }
 .grid li:not(.seen) { opacity: 0 }
-.grid li.seen { animation: pop .45s cubic-bezier(.3, 1.4, .5, 1) calc(var(--n, 0) * 70ms) backwards }
-@keyframes pop { from { opacity: 0; transform: translateY(1.5rem) scale(.96) } }
-.grid a { display: block; text-decoration: none; transition: transform .18s }
-.grid a:hover { transform: translate(-3px, -3px) rotate(-.6deg) }
-.grid a:hover img { border-color: var(--ink); box-shadow: 6px 6px 0 var(--red) }
-.grid img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; background: var(--wash); border: 1px solid var(--rule); border-radius: 4px; transition: box-shadow .18s }
+.grid li.seen { animation: pop .5s ease-out calc(var(--n, 0) * 60ms) backwards }
+@keyframes pop { from { opacity: 0; transform: translateY(.6rem) } }
+.grid a { display: block; text-decoration: none }
+.grid a:hover img { border-color: var(--ink) }
+.grid img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; background: var(--wash); border: 1px solid var(--rule); border-radius: 4px; transition: border-color .18s }
 /* marks the projects with a video to watch */
 .film a { position: relative }
 .film a::before { content: "\25B6\FE0E  Watch"; position: absolute; top: .5rem; left: .5rem; padding: .1rem .6rem; background: var(--ink); color: #fff; font-size: .875rem; border-radius: 4px }
@@ -114,39 +109,37 @@ h2.seen::after, #p-body h2::after { clip-path: inset(0) }
 .about .big { max-width: 34em; margin-top: 1rem; font-size: 1.125rem }
 
 .path { position: relative; margin-left: .6rem; padding-top: .3rem }
-.path::before { content: ""; position: absolute; left: 0; top: .6rem; bottom: 0; width: 4px; background: #141414; transform: scaleY(0); transform-origin: top; transition: transform 1.6s cubic-bezier(.22, 1, .36, 1) }
+.path::before { content: ""; position: absolute; left: 0; top: .6rem; bottom: 0; width: 2px; background: #141414; transform: scaleY(0); transform-origin: top; transition: transform 1.6s cubic-bezier(.22, 1, .36, 1) }
 .path.seen::before { transform: none }
 .path li { position: relative; padding: 0 0 1.6rem 1.6rem }
 .path li:last-child { padding-bottom: 0 }
-.path li::before { content: ""; position: absolute; left: -.475rem; top: .15rem; width: 1.2rem; height: 1.2rem; border: 4px solid #141414; border-radius: 50%; background: #fff; transition: background .4s .3s }
+.path li::before { content: ""; position: absolute; left: -.3875rem; top: .3rem; width: .9rem; height: .9rem; border: 2px solid #141414; border-radius: 50%; background: #fff; transition: background .4s .3s }
 .path li.seen::before { background: var(--red) }
 .when { color: var(--soft); font-size: .9375rem }
 .skills { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem }
 .skills ul { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem }
-.skills li { padding: .2rem .7rem; background: #fff; border: 2px solid #141414; border-radius: 4px; font-size: .9375rem }
+.skills li { padding: .2rem .7rem; background: #fff; border: 1px solid #b5b5b5; border-radius: 4px; font-size: .9375rem }
 .certs { grid-column: 1 / -1 }
 .certs ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .6rem 2.5rem }
-.certs li { padding: .5rem 0 .5rem .9rem; background: none; border: 0; border-left: 4px solid var(--red); border-radius: 0 }
+.certs li { padding: .5rem 0 .5rem .9rem; background: none; border: 0; border-left: 2px solid var(--red); border-radius: 0 }
 .certs strong { display: block; font-weight: 600 }
 
-/* the footer is one big krama, with its tassels hanging from the page above */
-footer { position: relative; overflow: hidden; color: #fff; background: repeating-linear-gradient(90deg, #0000 0 4rem, #00000012 4rem 8rem), repeating-linear-gradient(0deg, #0000 0 4rem, #00000012 4rem 8rem), var(--red) }
+/* the footer is the same blueprint; its links are the information box of the drawing */
 footer .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.5rem 4rem; padding-top: clamp(4rem, 8vw, 6rem) }
-footer::before { content: ""; display: block; height: .75rem; background: var(--krama) }
-footer::after { content: ""; position: absolute; inset: .75rem 0 auto; height: 1.9rem; background: radial-gradient(circle at 50% 1.4rem, #fff .28rem, #0000 .32rem) 0 0 / 1.5rem 100%, linear-gradient(90deg, #0000 .66rem, #fff .66rem .84rem, #0000 .84rem) 0 0 / 1.5rem 1.4rem repeat-x }
 footer h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance }
-footer h2::after { filter: brightness(0) invert(1) }
+footer h2::after { background: #f0526a }
 footer p { margin-top: .8rem; font-size: 1.125rem }
 footer .mail { display: block; width: fit-content; margin-top: 1.25rem; font-size: clamp(1.15rem, 2.5vw, 1.6rem); font-weight: 600; overflow-wrap: anywhere }
-#copy { margin-top: 1rem; padding: .6rem 1.1rem; background: #fff; color: #000; border: 0; border-radius: 4px; font-weight: 500 }
-#copy:hover { background: #141414; color: #fff }
-footer li a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .85rem 1rem; border: 2px solid #fff; text-decoration: none; transition: transform .18s, background .18s }
-footer li + li { margin-top: .6rem }
-footer li a:hover { background: #fff; color: var(--red); transform: translateX(-.5rem) }
+#copy { margin-top: 1rem; padding: .6rem 1.1rem; background: #fff; color: var(--navy); border: 0; border-radius: 4px; font-weight: 500 }
+#copy:hover { background: #bfe4f4 }
+footer ul { align-self: start; margin-top: .5rem; border: 1px solid #9fd0ea; outline: 1px solid #9fd0ea; outline-offset: 5px }
+footer li a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .85rem 1rem; text-decoration: none; transition: background .18s }
+footer li + li { border-top: 1px solid #9fd0ea }
+footer li a:hover { background: var(--red) }
 footer :focus-visible { outline-color: #fff }
-.sign { grid-column: 1 / -1; display: flex; justify-content: center; align-items: end; gap: clamp(.5rem, 4vw, 3rem); border-bottom: 4px solid #fff }
-.sign canvas { display: block; width: clamp(5rem, 14vw, 8.5rem); height: clamp(5.2rem, 14.5vw, 8.8rem) }
-.sign svg { width: clamp(9rem, 32vw, 22rem); margin-bottom: 1rem; overflow: visible }
+.sign { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: end; gap: 1rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='14'%3E%3Cpath d='M-20 7Q-10 2 0 7T20 7 40 7 60 7 80 7 100 7' fill='none' stroke='%239fd0ea' stroke-width='1.5'/%3E%3C/svg%3E") 0 100% repeat-x }
+.sign svg { width: clamp(8rem, 18vw, 11rem); margin: 0 0 1.75rem -.4rem; overflow: visible }
+.sign .moored { width: clamp(8rem, 20vw, 13rem); margin: 0 clamp(0rem, 6vw, 5rem) 0 0 }
 .sign path { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.03 }
 .sign.seen path { animation: write calc(var(--d) * 1.5) calc(var(--w) * 1.4) ease-in-out both }
 .end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; margin-top: -1.5rem; padding-bottom: 1.5rem }
@@ -155,7 +148,7 @@ footer .end { font-size: 1rem }
 
 
 dialog { width: min(48rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); padding: 0; border: 0; border-radius: 6px; background: #fff; color: var(--ink); overflow-y: auto; overscroll-behavior: contain }
-dialog[open] { animation: open .28s cubic-bezier(.3, 1.3, .5, 1) }
+dialog[open] { animation: open .28s ease-out }
 @keyframes open { from { opacity: 0; transform: translateY(2rem) scale(.97) } }
 dialog::backdrop { background: rgb(0 0 0 / .55) }
 .close { position: sticky; top: 0; z-index: 2; float: right; min-height: 2.75rem; padding: 0 1.1rem; background: #fff; border: 0; border-bottom-left-radius: 6px; font-weight: 500 }
@@ -177,7 +170,7 @@ dialog::backdrop { background: rgb(0 0 0 / .55) }
 @media (max-width: 1000px) { .cloud.one { top: .6rem; width: 5.5rem } }
 @media (max-width: 800px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.1rem }
-  .about .wrap, footer .wrap { grid-template-columns: minmax(0, 1fr) }
+  .hero .wrap, .about .wrap, footer .wrap { grid-template-columns: minmax(0, 1fr) }
   .skills { grid-template-columns: minmax(0, 1fr) }
 }
 @media (max-width: 640px) {
@@ -188,14 +181,11 @@ dialog::backdrop { background: rgb(0 0 0 / .55) }
   .cloud.two { left: 48%; top: 5rem }
 }
 @media (max-width: 520px) {
+  .plan text { font-size: 26px }
   .grid { grid-template-columns: minmax(0, 1fr) }
-  .floor { flex-direction: column; align-items: stretch; gap: .5rem }
-  .cast { justify-content: space-between; gap: .5rem }
-  .cast span { flex: 0 1 5.2rem; min-width: 0 }
-  .cast canvas { width: 100%; height: 5rem }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   *, *::before, *::after { animation: none !important; transition: none !important }
-  .logo path, .sign path { stroke-dasharray: none }
+  .logo path, .sign path, .plan path, #boat-lines path { stroke-dasharray: none }
 }

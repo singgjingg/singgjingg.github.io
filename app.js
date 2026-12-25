@@ -1,4 +1,4 @@
-// Projects live in projects.js. This file draws them and runs the drawing pad.
+// Projects live in projects.js. This file draws them.
 const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n };
 const TYPES = [['all', 'All'], ['web', 'Web and cloud'], ['game', 'Games'], ['lab', 'Robots and AI'], ['3d', '3D maps'], ['animation', 'Cartoons']];
@@ -87,39 +87,3 @@ $('#copy').onclick = async () => {
   const say = t => { $('#copy').textContent = t; setTimeout(() => { $('#copy').textContent = 'Copy address' }, 2000) };
   try { await navigator.clipboard.writeText($('.mail').textContent); say('Copied') } catch { say('Could not copy') }
 };
-
-// Drawing pad: the same pen as the logo.
-const pad = $('#pad'), pen = pad.getContext('2d'), lines = [];
-let now = null, color = '#000000';
-const width = () => $('.logo svg').getBoundingClientRect().width / 300 * 7;
-function redraw() {
-  const r = pad.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
-  pad.width = r.width * d; pad.height = r.height * d;
-  pen.setTransform(d, 0, 0, d, 0, 0); pen.lineCap = pen.lineJoin = 'round';
-  for (const l of lines) {
-    pen.strokeStyle = l.color; pen.lineWidth = l.w; pen.beginPath(); pen.moveTo(...l.pts[0]);
-    for (const p of l.pts) pen.lineTo(...p);
-    pen.stroke();
-  }
-}
-const at = e => { const r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] };
-pad.addEventListener('pointerdown', e => {
-  if (e.button || now) return;
-  pad.setPointerCapture(e.pointerId);
-  now = { color, w: Math.max(3, width()), pts: [at(e)], id: e.pointerId };
-  lines.push(now); $('#wipe').disabled = false;
-});
-pad.addEventListener('pointermove', e => {
-  if (!now || e.pointerId !== now.id) return;
-  const from = now.pts.at(-1), to = at(e); now.pts.push(to);
-  pen.strokeStyle = now.color; pen.lineWidth = now.w; pen.beginPath(); pen.moveTo(...from); pen.lineTo(...to); pen.stroke();
-});
-pad.addEventListener('pointerup', e => { if (now?.id === e.pointerId) { now = null; redraw() } });
-// The browser took the touch over to scroll the page, so that was not a drawing.
-pad.addEventListener('pointercancel', e => { if (now?.id === e.pointerId) { lines.pop(); now = null; redraw(); $('#wipe').disabled = !lines.length } });
-for (const b of document.querySelectorAll('[data-pen]')) {
-  b.style.setProperty('--pen', b.dataset.pen);
-  b.onclick = () => { color = b.dataset.pen; for (const o of document.querySelectorAll('[data-pen]')) o.setAttribute('aria-pressed', o === b) };
-}
-$('#wipe').onclick = () => { lines.length = 0; $('#wipe').disabled = true; redraw() };
-new ResizeObserver(redraw).observe(pad);
