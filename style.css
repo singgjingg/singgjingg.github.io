@@ -19,11 +19,15 @@ h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.4 }
 .go { display: inline-block; padding: .6rem 1.1rem; background: var(--ink); color: #fff; font-weight: 500; text-decoration: none; border-radius: 4px }
 .go:hover { background: var(--red) }
 
-.top { position: sticky; top: 0; z-index: 10; background: var(--navy); color: #fff; border-bottom: 1px solid #ffffff2e }
+.top { position: sticky; top: 0; z-index: 10; background: var(--navy); color: #fff; border-top: 5px solid var(--red); border-bottom: 1px solid #ffffff2e }
 .top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem }
 .top a { display: inline-block; padding: .65rem 0; text-decoration: none }
 .top .name { font-weight: 600 }
-.top nav { display: flex; gap: clamp(.8rem, 3vw, 2rem) }
+.top nav { display: flex; align-items: center; gap: clamp(.4rem, 1.5vw, 1rem) }
+.top nav a { padding: .4rem .9rem; border-radius: 4px; transition: background .18s }
+/* red marks the section on screen */
+.top nav [aria-current=true] { background: var(--red) }
+.top nav .icon, .top .home, summary { display: none }
 .top a:hover { text-decoration: underline #f0526a; text-underline-offset: .3em; text-decoration-thickness: 2px }
 
 /* the top is a blueprint of the boat that is built further down the page */
@@ -176,22 +180,23 @@ main { background: linear-gradient(#0c2f4a0d 1px, #0000 1px) 0 -1px / 100% 2rem,
 /* the footer is the same blueprint; its links are the information box of the drawing */
 footer .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.5rem 4rem; padding-top: clamp(4rem, 8vw, 6rem) }
 footer h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance }
-footer h2::after { background: #f0526a }
+footer h2::after { width: 5rem; height: 5px; background: var(--red) }
 footer p { margin-top: .8rem; font-size: 1.125rem }
 footer .mail { display: block; width: fit-content; margin-top: 1.25rem; font-size: clamp(1.15rem, 2.5vw, 1.6rem); font-weight: 600; overflow-wrap: anywhere }
-#copy { margin-top: 1rem; padding: .6rem 1.1rem; background: #fff; color: var(--navy); border: 0; border-radius: 4px; font-weight: 500 }
-#copy:hover { background: #bfe4f4 }
+#copy { margin-top: 1rem; padding: .6rem 1.1rem; background: var(--red); color: #fff; border: 0; border-radius: 4px; font-weight: 500 }
+#copy:hover { background: #fff; color: var(--navy) }
 footer ul { align-self: start; margin-top: .5rem; border: 1px solid #9fd0ea; outline: 1px solid #9fd0ea; outline-offset: 5px }
 footer li a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .85rem 1rem; text-decoration: none; transition: background .18s }
 footer li + li { border-top: 1px solid #9fd0ea }
 footer li a:hover { background: var(--red) }
+footer li a { border-left: 5px solid var(--red) }
 footer :focus-visible { outline-color: #fff }
 .sign { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: end; gap: 1rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='14'%3E%3Cpath d='M-20 7Q-10 2 0 7T20 7 40 7 60 7 80 7 100 7' fill='none' stroke='%239fd0ea' stroke-width='1.5'/%3E%3C/svg%3E") 0 100% repeat-x }
 .sign svg { width: clamp(8rem, 18vw, 11rem); margin: 0 0 1.75rem -.4rem; overflow: visible }
 .sign .moored { width: clamp(8rem, 20vw, 13rem); margin: 0 clamp(0rem, 6vw, 5rem) 0 0 }
 .sign path { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.03 }
 .sign.seen path { animation: write calc(var(--d) * 1.5) calc(var(--w) * 1.4) ease-in-out both }
-.end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; margin-top: -1.5rem; padding-bottom: 1.5rem }
+.end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; margin-top: -2.5rem; padding-block: .9rem; background: var(--red); box-shadow: 0 0 0 100vmax var(--red); clip-path: inset(0 -100vmax) }
 footer .end { font-size: 1rem }
 .end a { padding: .4rem 0 }
 
@@ -239,24 +244,54 @@ dialog::backdrop { background: rgb(0 0 0 / .55) }
   .cloud.two { left: 48%; top: 5rem }
 }
 @media (max-width: 520px) {
+  html { scroll-padding-top: 0 }
+  body { padding-bottom: 3.75rem; background: var(--navy) }
+  main { background-color: #fff }
   .plan text { font-size: 26px }
-  .grid { grid-template-columns: minmax(0, 1fr); gap: .75rem }
-  .filters { flex-wrap: nowrap; margin-inline: -1.1rem; padding-inline: 1.1rem; overflow-x: auto; scrollbar-width: none }
-  .filters button { flex: none; margin-bottom: 0 }
-  /* every project but the big one is a short row: picture, name, type */
-  .grid li:not(.lead) a { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); grid-template-rows: 1fr auto; min-height: 5.25rem }
-  .grid li:not(.lead) img { grid-row: 1 / 3; height: 100%; aspect-ratio: auto; border: 0; border-right: 1px solid #0c2f4a59; position: absolute; width: 7.5rem }
-  .grid li:not(.lead) h3 { grid-column: 2; align-self: end; margin-top: .6rem; padding-inline: .9rem; font-size: 1rem; line-height: 1.3 }
-  .grid li:not(.lead) p, li:not(.lead) .plate > span + span { display: none }
-  .grid li:not(.lead) .plate { grid-column: 2; border: 0; color: var(--soft) }
-  .grid li:not(.lead) .plate > span { padding: .15rem .9rem .6rem }
-  .film a::before { content: "\25B6\FE0E"; z-index: 1; top: .35rem; left: .35rem; padding: 0 .4rem }
-  .grid:not(.open) li:nth-child(n+7) { display: none }
+  /* the menu is a bar at the bottom, where a thumb reaches it */
+  .top { position: static }
+  .top nav { position: fixed; z-index: 10; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--navy); border-top: 1px solid #ffffff2e }
+  .top nav a, .top nav .home { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; height: 3.75rem; padding: 0; border-radius: 0; color: #c5dbe8; font-size: .8125rem; line-height: 1.2 }
+  .top nav .icon { display: block; width: 1.4rem; height: 1.4rem; margin: 0 }
+  .top nav [aria-current=true] { color: #fff; font-weight: 600 }
+  .top nav a:focus-visible { outline-offset: -4px }
+  .work, .about { padding-block: 2.5rem }
+  /* every type is visible: a small table, not a line to swipe */
+  .filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 1rem 0; background: #0c2f4a59; border: 1px solid #0c2f4a59 }
+  .filters button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; min-height: 3.75rem; margin: 0; background: #fff; border: 0; font-size: .8125rem; line-height: 1.2 }
+  .filters .icon { margin: 0 }
+  .filters button[aria-pressed=true], .filters [aria-pressed=true] .icon { background: var(--navy); color: #fff }
+  .made { margin: 0 0 1rem }
+  /* two small sheets side by side, each with its whole picture */
+  .grid { gap: .75rem }
+  .grid li:not(.lead) h3 { margin-block: .55rem .3rem; padding-inline: .65rem; font-size: .9375rem; line-height: 1.3; overflow-wrap: anywhere }
+  .grid li:not(.lead) p, .grid li:not(.lead) .plate > span + span, .lead p + p, .lead .plate > :not(:nth-child(2)) { display: none }
+  .grid li:not(.lead) .plate { display: block; border: 0; color: var(--soft); font-size: .8125rem }
+  .grid li:not(.lead) .plate > span { display: block; padding: 0 .65rem .6rem }
+  .plate .icon { width: 1rem; height: 1rem; margin-right: .3rem }
+  .film a::before { content: "\25B6\FE0E"; top: .35rem; left: .35rem; padding: 0 .4rem }
+  .grid:not(.open) li:nth-child(n+7), .grid:not(.open) .lead ~ li:nth-child(n+8) { display: none }
+  .grid:not(.open) .lead ~ li:nth-child(7) { display: list-item }
   .more { display: block; width: 100%; margin-top: 1rem; padding: .8rem; background: var(--navy); color: #fff; border: 0; border-radius: 4px; font-weight: 500 }
-  .lead { grid-column: auto }
+  .lead { grid-row: auto; grid-column: 1 / -1 }
   .lead h3 { font-size: 1.3rem }
-  .lead p + p { display: none }
-  .lead p:first-of-type { margin-bottom: 1.1rem }
+  .lead p:first-of-type { margin-bottom: 1rem; font-size: 1rem }
+  .lead .plate > span + span { border-top: 0 }
+  .lead .plate > span { grid-template-columns: 6.75rem minmax(0, 1fr) }
+  .about .wrap { gap: 2rem }
+  .about .big { font-size: 1rem }
+  .tip { margin-bottom: -.75rem }
+  .skills { gap: 1.5rem }
+  .skills div:not(.certs) li { display: flex; align-items: center; min-height: 2.5rem }
+  .skills button { min-height: 2.5rem }
+  summary { display: list-item; width: fit-content; padding-block: .6rem; color: var(--navy); font-weight: 500; cursor: pointer }
+  summary::marker { color: var(--red) }
+  footer .wrap { padding-top: 3rem; gap: 2rem }
+  .end { margin-top: -2rem }
+  /* a project opens as a sheet from the bottom */
+  dialog { width: 100%; max-width: none; max-height: 92dvh; margin: auto 0 0; border-radius: 12px 12px 0 0 }
+  dialog[open] { animation-name: sheet }
+  @keyframes sheet { from { transform: translateY(100%) } }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }

@@ -11,6 +11,9 @@ const ICONS = {
   game: 'M7 8h10a5 5 0 0 1 4 8q-2 2-4-1H7q-2 3-4 1a5 5 0 0 1 4-8zM8 10v3M6.500 11.500h3M15 11.500v.1M17.500 11.500v.1',
   lab: 'M5 9h14v10H5zM12 9V5M9.500 13v1M14.500 13v1M2.500 12.500v3M21.500 12.500v3M12 4.500v.1',
   '3d': 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9',
+  home: 'M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z',
+  about: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 7 0 0 1 16 0',
+  contact: 'M3 5h18v14H3zM3 6l9 7 9-7',
   animation: 'M3 5h18v14H3zM7 5v14M17 5v14M3 9.700h4M3 14.300h4M17 9.700h4M17 14.300h4',
 };
 const icon = type => { const s = el('span', { className: 'icon' }); s.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[type]}"/></svg>`; return s };
@@ -43,20 +46,36 @@ function show(type, skill) {
         : [el('span', {}, ...kind), el('span', { textContent: p.tech.slice(0, 2).join(', ') })]))));
   }));
   for (const li of $('#grid').children) seen.observe(li);
-  // Phones list six projects first; the style sheet hides the rest until this is pressed.
+  // Phones list the first few projects; the style sheet hides the rest until this is pressed.
   $('#more').hidden = $('#grid').classList.toggle('open', found.length <= 8);
   $('#more').textContent = `Show all ${found.length} projects`;
   $('#count').textContent = found.length + (found.length === 1 ? ' project ' : ' projects ') + (skill ? `made with ${skill}` : 'shown');
   $('#count').className = skill ? 'made' : 'sr';
   for (const b of $('#filters').children) b.setAttribute('aria-pressed', b.dataset.type === type);
 }
-$('#more').onclick = () => { $('#grid').classList.add('open'); $('#more').hidden = true; $('#grid').children[6].firstChild.focus({ preventScroll: true }) };
+$('#more').onclick = () => {
+  const next = [...$('#grid').children].find(li => !li.offsetHeight);
+  $('#grid').classList.add('open'); $('#more').hidden = true;
+  next?.firstChild.focus({ preventScroll: true });
+};
 $('#filters').append(...TYPES.map(([type, label]) => {
   const n = PROJECTS.filter(p => type === 'all' || p.type === type).length;
   const b = el('button', { type: 'button', onclick: () => show(type) }, icon(type), `${label} ${n}`);
   b.dataset.type = type; return b;
 }));
 show('all');
+
+// On phones the menu is a bar at the bottom that marks the section on screen.
+const tabs = [...document.querySelectorAll('.top nav a')];
+for (const a of tabs) a.prepend(icon(a.dataset.icon));
+const here = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) for (const a of tabs) a.setAttribute('aria-current', a.hash === '#' + (e.target.id || 'top')) }, { rootMargin: '-50% 0px' });
+for (const s of document.querySelectorAll('.hero, #work, #about, #contact')) here.observe(s);
+
+// Extra text is folded on phones and always open on bigger screens.
+const phone = matchMedia('(max-width: 520px)');
+const fold = () => { for (const d of document.querySelectorAll('.about details')) d.open = !phone.matches };
+phone.addEventListener('change', fold);
+fold();
 
 // A skill that some project uses becomes a button that shows those projects.
 for (const li of document.querySelectorAll('.skills > div:not(.certs) li')) {
