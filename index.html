@@ -76,42 +76,86 @@
     <noscript><p>The project list needs JavaScript. My code is also on <a href="https://github.com/singgjingg">GitHub</a>.</p></noscript>
   </section>
 
+  <section class="scene" id="scene" aria-label="My motto">
+    <div class="sun" aria-hidden="true"></div>
+    <svg class="cloud one" viewBox="0 0 160 70" aria-hidden="true"><path d="M30 62a20 20 0 0 1 2-40 32 32 0 0 1 58-8 26 26 0 0 1 38 14 17 17 0 0 1 2 34Z"/></svg>
+    <svg class="cloud two" viewBox="0 0 160 70" aria-hidden="true"><path d="M30 62a20 20 0 0 1 2-40 32 32 0 0 1 58-8 26 26 0 0 1 38 14 17 17 0 0 1 2 34Z"/></svg>
+    <div class="sea back" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="motto">
+        <p class="quote">I am not a batman but I can help you build a boat</p>
+        <p class="hint">Press the boat to build it again.</p>
+      </div>
+      <button type="button" class="boat" id="boat" aria-label="Build the boat again" title="Build it again">
+      <span class="afloat">
+        <svg viewBox="0 0 420 350" aria-hidden="true">
+          <defs><pattern id="krama" width="16" height="16" patternUnits="userSpaceOnUse"><path fill="#fff" d="M0 0h16v16H0z"/><path fill="#c4203a99" d="M0 0h8v16H0zM0 0h16v8H0z"/></pattern></defs>
+          <g class="part" style="--i:4;--x:0px;--y:-160px;--r:8deg"><path d="M203 14h13v260h-13z" fill="#b5793f"/></g>
+          <g class="part" style="--i:5;--x:-140px;--y:-60px;--r:-30deg"><path d="M196 38Q120 90 96 162q50 14 100 5Z" fill="url(#krama)"/></g>
+          <g class="part" style="--i:6;--x:140px;--y:-60px;--r:30deg"><path d="M223 28q106 50 118 134-60 16-118 5Z" fill="#fff"/><image href="logo.svg" x="231" y="84" width="84" height="62"/></g>
+          <g class="part" style="--i:7;--x:0px;--y:-60px;--r:40deg"><path d="M216 14q22-14 40 0-18 12-40 14Z" fill="#c4203a"/></g>
+        </svg>
+        <span class="crew part" style="--i:8;--x:0px;--y:-120px;--r:0deg;left:17%"><canvas data-char="buffalo"></canvas></span>
+        <span class="crew part" style="--i:9;--x:0px;--y:-120px;--r:0deg;left:57%"><canvas data-char="frog"></canvas></span>
+        <svg viewBox="0 0 420 350" aria-hidden="true">
+          <g class="part" style="--i:1;--x:0px;--y:120px;--r:-12deg"><path d="M44 292q166 36 332 0l-26 34q-140 26-280 0Z" fill="#8a5a2b"/></g>
+          <g class="part" style="--i:2;--x:-160px;--y:0px;--r:-14deg"><path d="M29 262q181 38 362 0l-15 30q-166 36-332 0Z" fill="#a56c35"/><path d="M92 296v.1M330 296v.1" class="nail"/></g>
+          <g class="part" style="--i:3;--x:160px;--y:0px;--r:14deg"><path d="M20 230q190 40 380 0l-9 32q-181 38-362 0Z" fill="#c4203a"/><path d="M66 256v.1M210 268v.1M354 256v.1" class="nail"/></g>
+        </svg>
+      </span>
+    </button>
+    </div>
+    <div class="sea front" aria-hidden="true"></div>
+  </section>
+
   <section class="about" id="about"><div class="wrap">
-    <h2>About me</h2>
     <div>
-      <div>
-        <p class="big">I study Information and Communication Technology at the American University of Phnom Penh. I build full-stack web apps with Next.js, TypeScript and headless CMS backends, and deploy them on AWS.</p>
-        <p class="big">I learn quickly, ask questions early, and care most about building things that actually work for the people using them. Away from the keyboard I play volleyball, basketball and badminton.</p>
-        <h3>Technical Support</h3>
-        <p>Digital Government Cambodia (DGC), Phnom Penh, May 2026 to August 2026. Resolved technical issues for users of government digital services, reproduced and documented bugs for the development team, and answered questions about system features and workflows.</p>
-        <h3>Volleyball Club Leader</h3>
-        <p>American University of Phnom Penh, January 2024 to May 2026. Led club operations, practice scheduling and community engagement for 100+ active members, and managed the university team for the National University Games and external tournaments.</p>
-        <h3>Summer exchange, AI for aviation safety</h3>
-        <p>Beihang University, Hangzhou, China, July 2026.</p>
-      </div>
-      <div>
-        <h3>Programming languages</h3>
-        <p>Python, TypeScript, JavaScript, Java, C#, HTML, CSS</p>
-        <h3>Frameworks &amp; tools</h3>
-        <p>React, Next.js, Tailwind CSS, Flask, Pygame, Payload CMS, Strapi, Git, GitHub</p>
-        <h3>Databases &amp; cloud</h3>
-        <p>PostgreSQL, MongoDB, AWS (EC2, Elastic Beanstalk, IAM), Nginx</p>
-        <h3>Certificates</h3>
-        <p>AWS Cloud Architecting (AWS Academy), AWS Cloud Foundations (AWS Academy), Website with HTML and CSS (Coursera Project Network), Game Design and Development (Michigan State University), Basic Artificial Intelligence (FutureLearn)</p>
-      </div>
+      <h2>About me</h2>
+      <p class="big">I study Information and Communication Technology at the American University of Phnom Penh. I build full-stack web apps with Next.js, TypeScript and headless CMS backends, and deploy them on AWS.</p>
+      <p class="big">I learn quickly, ask questions early, and care most about building things that actually work for the people using them. Away from the keyboard I play volleyball, basketball and badminton.</p>
+    </div>
+      <ul class="path">
+        <li><h3>Summer exchange, AI for aviation safety</h3>
+          <p class="when">Beihang University, Hangzhou, China, July 2026</p></li>
+        <li><h3>Technical Support</h3>
+          <p class="when">Digital Government Cambodia (DGC), Phnom Penh, May 2026 to August 2026</p>
+          <p>Resolved technical issues for users of government digital services, reproduced and documented bugs for the development team, and answered questions about system features and workflows.</p></li>
+        <li><h3>Volleyball Club Leader</h3>
+          <p class="when">American University of Phnom Penh, January 2024 to May 2026</p>
+          <p>Led club operations, practice scheduling and community engagement for 100+ active members, and managed the university team for the National University Games and external tournaments.</p></li>
+      </ul>
+    <div class="skills">
+      <div><h3>Programming languages</h3>
+        <ul><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>C#</li><li>HTML</li><li>CSS</li></ul></div>
+      <div><h3>Frameworks &amp; tools</h3>
+        <ul><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>Flask</li><li>Pygame</li><li>Payload CMS</li><li>Strapi</li><li>Git</li><li>GitHub</li></ul></div>
+      <div><h3>Databases &amp; cloud</h3>
+        <ul><li>PostgreSQL</li><li>MongoDB</li><li>AWS EC2</li><li>Elastic Beanstalk</li><li>IAM</li><li>Nginx</li></ul></div>
+      <div class="certs"><h3>Certificates</h3>
+        <ul><li><strong>AWS Cloud Architecting</strong> AWS Academy</li><li><strong>AWS Cloud Foundations</strong> AWS Academy</li><li><strong>Website with HTML and CSS</strong> Coursera Project Network</li><li><strong>Game Design and Development</strong> Michigan State University</li><li><strong>Basic Artificial Intelligence</strong> FutureLearn</li></ul></div>
     </div>
   </div></section>
 
-  <footer id="contact" class="wrap">
-    <h2>Contact</h2>
-    <a class="mail" href="mailto:sroeunkasing@gmail.com">sroeunkasing@gmail.com</a>
+  <footer id="contact"><div class="wrap">
+    <div>
+      <h2>Let's build your boat</h2>
+      <p>Have a job, a project or an idea? Send me an email.</p>
+      <a class="mail" href="mailto:sroeunkasing@gmail.com">sroeunkasing@gmail.com</a>
+      <button type="button" id="copy">Copy address</button>
+    </div>
     <ul>
-      <li><a href="https://github.com/singgjingg" rel="me">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/sroeun-kasing/" rel="me">LinkedIn</a></li>
-      <li><a href="https://www.instagram.com/singgjingg/" rel="me">Instagram</a></li>
-      <li><a href="https://www.facebook.com/sroeun.kasing" rel="me">Facebook</a></li>
+      <li><a href="https://github.com/singgjingg" rel="me"><strong>GitHub</strong> singgjingg</a></li>
+      <li><a href="https://www.linkedin.com/in/sroeun-kasing/" rel="me"><strong>LinkedIn</strong> sroeun-kasing</a></li>
+      <li><a href="https://www.instagram.com/singgjingg/" rel="me"><strong>Instagram</strong> singgjingg</a></li>
+      <li><a href="https://www.facebook.com/sroeun.kasing" rel="me"><strong>Facebook</strong> sroeun.kasing</a></li>
     </ul>
-  </footer>
+    <div class="sign" aria-hidden="true">
+      <span><canvas data-char="gecko"></canvas></span>
+      <svg viewBox="0 0 300 208"><path pathLength="1" style="--d:0.75s;--w:0.30s" d="M83.0 18.0C80.9 17.2 74.0 14.5 70.3 13.5C66.6 12.4 63.9 11.9 60.8 11.5C57.8 11.1 55.0 11.0 52.0 11.0C49.0 11.0 45.9 10.7 42.9 11.5C39.9 12.4 36.4 14.0 33.9 16.3C31.3 18.6 29.1 22.2 27.7 25.3C26.3 28.4 25.7 31.8 25.4 35.0C25.1 38.1 24.8 41.0 25.7 44.0C26.7 47.0 28.8 50.2 31.1 53.1C33.5 56.0 36.8 59.4 40.0 61.4C43.1 63.5 46.8 64.3 50.0 65.2C53.2 66.1 56.3 66.3 59.3 66.7C62.3 67.1 65.1 66.9 68.0 67.4C71.0 67.9 74.2 68.2 77.1 69.6C80.0 71.0 83.3 73.0 85.3 75.8C87.4 78.5 88.4 83.1 89.4 86.3C90.3 89.5 90.7 92.0 91.0 95.0C91.3 98.0 91.5 101.0 91.0 104.0C90.5 107.0 89.7 110.2 88.0 113.2C86.3 116.2 83.4 119.5 80.6 122.1C77.7 124.8 73.9 127.3 70.7 129.1C67.5 130.8 64.4 131.8 61.3 132.7C58.3 133.6 55.4 134.1 52.4 134.4C49.3 134.6 46.1 134.7 43.0 134.5C39.9 134.3 36.6 134.3 33.6 133.4C30.6 132.5 27.9 131.2 25.0 129.1C22.0 127.1 18.2 124.1 15.9 121.1C13.5 118.1 11.8 115.1 10.9 111.3C9.9 107.4 10.1 100.2 10.0 98.0"/><path pathLength="1" style="--d:0.25s;--w:1.13s" d="M127.0 66.0C127.0 68.2 126.8 75.4 127.0 79.0C127.2 82.6 127.8 84.9 127.9 87.9C128.1 90.9 128.0 94.0 128.0 97.0C128.0 100.0 128.0 103.0 128.0 106.0C128.0 109.0 127.8 111.7 128.0 115.0C128.2 118.3 128.8 124.2 129.0 126.0"/><path pathLength="1" style="--d:0.1s;--w:1.46s" d="M125.0 20.0C125.4 22.2 127.2 29.9 127.6 33.0C127.9 36.2 127.1 38.0 127.0 39.0"/><path pathLength="1" style="--d:0.45s;--w:1.64s" d="M166.0 121.0C165.9 118.8 165.6 111.6 165.4 108.0C165.2 104.4 164.9 102.4 164.7 99.4C164.6 96.4 164.5 93.1 164.5 90.0C164.5 86.9 164.4 83.6 164.8 80.5C165.2 77.5 165.2 74.6 166.9 71.8C168.7 69.0 172.1 65.6 175.1 63.6C178.0 61.7 181.7 60.6 184.9 60.2C188.1 59.8 191.1 60.1 194.1 61.1C197.2 62.1 200.8 64.0 203.1 66.4C205.3 68.9 206.6 72.8 207.6 75.9C208.7 78.9 209.1 81.8 209.4 84.8C209.7 87.8 209.5 90.9 209.5 94.0C209.5 97.1 209.5 100.4 209.6 103.3C209.8 106.3 210.4 108.3 210.4 111.8C210.5 115.2 210.1 122.0 210.0 124.0"/><path pathLength="1" style="--d:0.9s;--w:2.17s" d="M280.0 66.0C277.8 65.6 270.7 63.6 267.0 63.3C263.3 63.0 260.8 62.9 257.7 64.2C254.7 65.5 251.8 68.4 249.0 71.0C246.1 73.7 243.1 77.2 240.5 80.3C238.0 83.4 235.1 86.4 233.6 89.6C232.2 92.7 231.7 96.3 231.6 99.3C231.6 102.4 232.8 105.0 233.5 108.0C234.2 111.0 234.3 114.6 235.7 117.1C237.0 119.6 238.9 122.2 241.7 123.0C244.4 123.8 248.7 122.5 252.0 121.8C255.2 121.1 258.0 119.9 261.1 118.5C264.1 117.1 267.8 115.9 270.3 113.5C272.8 111.1 274.6 106.3 276.0 104.0C277.4 101.7 278.3 106.3 279.0 100.0C279.7 93.7 279.9 68.5 280.0 66.0C280.1 63.5 279.5 78.7 279.5 85.0C279.5 91.3 279.8 99.3 280.0 104.0C280.2 108.7 280.4 109.3 281.0 113.0C281.6 116.7 282.9 122.3 283.7 126.0C284.5 129.6 285.3 131.9 285.9 134.9C286.5 137.9 286.9 141.1 287.3 144.1C287.6 147.1 288.1 150.0 288.0 153.0C287.9 156.0 287.3 158.8 286.5 161.9C285.6 164.9 284.6 168.2 282.9 171.3C281.3 174.3 279.3 177.6 276.7 180.1C274.0 182.6 270.2 184.5 266.9 186.3C263.7 188.1 260.3 189.3 257.1 190.7C254.0 192.2 251.1 193.9 248.1 195.0C245.1 196.0 241.9 196.7 238.9 197.2C235.9 197.7 233.0 197.9 230.0 198.0C227.0 198.1 224.0 198.0 221.0 198.0C218.0 198.0 215.0 198.2 212.0 198.0C209.0 197.8 206.0 197.5 203.0 196.9C200.1 196.3 197.1 195.5 194.1 194.4C191.1 193.4 188.0 192.1 185.0 190.6C181.9 189.1 178.9 188.2 175.8 185.2C172.6 182.3 167.6 175.0 166.0 173.0"/></svg>
+      <span><canvas data-char="catfish"></canvas></span>
+    </div>
+    <p class="end"><span>Sroeun Kasing, Phnom Penh, Cambodia</span> <a href="#top">Back to top</a></p>
+  </div></footer>
 </main>
 
 <dialog id="project" aria-labelledby="p-title">

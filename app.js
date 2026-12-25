@@ -9,6 +9,10 @@ const small = src => src.replace(/\.webp$/, '-s.webp');
 const title = (tag, p) => { const h = el(tag, {}, p.title); if (p.km) h.append(el('span', { className: 'km', lang: 'km', textContent: p.km })); return h };
 
 const typeOrder = p => TYPES.findIndex(t => t[0] === p.type);
+// Things that move once, when they first come into view.
+const seen = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => { e.target.style.setProperty('--n', i); e.target.classList.add('seen'); seen.unobserve(e.target) }), { threshold: .15 });
+for (const n of document.querySelectorAll('main h2, .scene, .path, .path li, .sign')) seen.observe(n);
+
 function show(type) {
   const rank = p => FEATURED.includes(p.id) ? FEATURED.indexOf(p.id) - FEATURED.length : typeOrder(p);
   const found = PROJECTS.filter(p => type === 'all' || p.type === type);
@@ -16,6 +20,7 @@ function show(type) {
   $('#grid').replaceChildren(...found.map(p => el('li', { className: p.video ? 'film' : '' }, el('a', { href: '#' + p.id },
     el('img', { loading: 'lazy', alt: '', width: 800, height: 450, src: small(p.images[0]) }),
     title('h3', p), el('p', { textContent: p.summary })))));
+  for (const li of $('#grid').children) seen.observe(li);
   $('#count').textContent = `${found.length} projects shown`;
   for (const b of $('#filters').children) b.setAttribute('aria-pressed', b.dataset.type === type);
 }
@@ -74,6 +79,14 @@ for (const c of document.querySelectorAll('[data-char]')) {
   const who = window.Characters && Characters.mount(c, c.dataset.char);
   if (who) c.parentElement.addEventListener('pointerenter', () => who.talk(900));
 }
+
+// The boat builds itself when it comes into view, and again when it is pressed.
+$('#boat').onclick = () => { for (const a of $('#boat').getAnimations({ subtree: true })) if (a.animationName === 'build') { a.cancel(); a.play() } };
+
+$('#copy').onclick = async () => {
+  const say = t => { $('#copy').textContent = t; setTimeout(() => { $('#copy').textContent = 'Copy address' }, 2000) };
+  try { await navigator.clipboard.writeText($('.mail').textContent); say('Copied') } catch { say('Could not copy') }
+};
 
 // Drawing pad: the same pen as the logo.
 const pad = $('#pad'), pen = pad.getContext('2d'), lines = [];
