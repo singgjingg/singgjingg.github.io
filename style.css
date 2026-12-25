@@ -59,6 +59,7 @@ main { background: linear-gradient(#0c2f4a0d 1px, #0000 1px) 0 -1px / 100% 2rem,
 .grid li:not(.seen) { opacity: 0 }
 .grid li.seen { animation: pop .5s ease-out calc(var(--n, 0) * 60ms) backwards }
 @keyframes pop { from { opacity: 0; transform: translateY(.6rem) } }
+.more { display: none }
 .made { margin: -.75rem 0 1.5rem; font-weight: 500 }
 .icon { display: inline-block; width: 1.15rem; height: 1.15rem; margin-right: .4rem; vertical-align: -.2rem }
 .icon svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
@@ -239,7 +240,19 @@ dialog::backdrop { background: rgb(0 0 0 / .55) }
 }
 @media (max-width: 520px) {
   .plan text { font-size: 26px }
-  .grid { grid-template-columns: minmax(0, 1fr) }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: .75rem }
+  .filters { flex-wrap: nowrap; margin-inline: -1.1rem; padding-inline: 1.1rem; overflow-x: auto; scrollbar-width: none }
+  .filters button { flex: none; margin-bottom: 0 }
+  /* every project but the big one is a short row: picture, name, type */
+  .grid li:not(.lead) a { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); grid-template-rows: 1fr auto; min-height: 5.25rem }
+  .grid li:not(.lead) img { grid-row: 1 / 3; height: 100%; aspect-ratio: auto; border: 0; border-right: 1px solid #0c2f4a59; position: absolute; width: 7.5rem }
+  .grid li:not(.lead) h3 { grid-column: 2; align-self: end; margin-top: .6rem; padding-inline: .9rem; font-size: 1rem; line-height: 1.3 }
+  .grid li:not(.lead) p, li:not(.lead) .plate > span + span { display: none }
+  .grid li:not(.lead) .plate { grid-column: 2; border: 0; color: var(--soft) }
+  .grid li:not(.lead) .plate > span { padding: .15rem .9rem .6rem }
+  .film a::before { content: "\25B6\FE0E"; z-index: 1; top: .35rem; left: .35rem; padding: 0 .4rem }
+  .grid:not(.open) li:nth-child(n+7) { display: none }
+  .more { display: block; width: 100%; margin-top: 1rem; padding: .8rem; background: var(--navy); color: #fff; border: 0; border-radius: 4px; font-weight: 500 }
   .lead { grid-column: auto }
   .lead h3 { font-size: 1.3rem }
   .lead p + p { display: none }

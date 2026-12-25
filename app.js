@@ -43,10 +43,14 @@ function show(type, skill) {
         : [el('span', {}, ...kind), el('span', { textContent: p.tech.slice(0, 2).join(', ') })]))));
   }));
   for (const li of $('#grid').children) seen.observe(li);
+  // Phones list six projects first; the style sheet hides the rest until this is pressed.
+  $('#more').hidden = $('#grid').classList.toggle('open', found.length <= 8);
+  $('#more').textContent = `Show all ${found.length} projects`;
   $('#count').textContent = found.length + (found.length === 1 ? ' project ' : ' projects ') + (skill ? `made with ${skill}` : 'shown');
   $('#count').className = skill ? 'made' : 'sr';
   for (const b of $('#filters').children) b.setAttribute('aria-pressed', b.dataset.type === type);
 }
+$('#more').onclick = () => { $('#grid').classList.add('open'); $('#more').hidden = true; $('#grid').children[6].firstChild.focus({ preventScroll: true }) };
 $('#filters').append(...TYPES.map(([type, label]) => {
   const n = PROJECTS.filter(p => type === 'all' || p.type === type).length;
   const b = el('button', { type: 'button', onclick: () => show(type) }, icon(type), `${label} ${n}`);
